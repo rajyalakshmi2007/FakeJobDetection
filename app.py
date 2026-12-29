@@ -1,11 +1,14 @@
 
-
 import streamlit as st
 import joblib
 import re
+import nltk
 
 from nltk.corpus import stopwords
 from nltk.stem import PorterStemmer
+
+# Download English stopwords for Streamlit Cloud
+nltk.download("stopwords", quiet=True)
 
 # Load trained model
 model = joblib.load("model/fake_job_model.pkl")
